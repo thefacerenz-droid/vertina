@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Lock</title>
+  <style>
+    body, html { margin:0; padding:0; height:100%; overflow:hidden; background:#f0f0f0; font-family:sans-serif; }
+    #fakeScreen { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; z-index:1000; }
+    #inputBox { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#0008; color:#fff; padding:20px; border-radius:15px; text-align:center; }
+    #fakeContent { width:100%; height:100%; border:none; }
+  </style>
+</head>
+<body>
+
+<div id="inputBox">
+  <h2 style="margin:0;">Freeze what teacher sees</h2>
+  <input type="text" id="teacherUrl" placeholder="https://khanacademy.org" style="width:400px; padding:10px; font-size:18px;">
+  <button onclick="lockIt()" style="padding:10px 20px; font-size:18px; margin-left:10px;">FREEZE</button>
+</div>
+
+<div id="fakeScreen">
+  <iframe id="fakeContent" src="about:blank"></iframe>
+</div>
+
+<script>
+function lockIt() {
+  const url = document.getElementById('teacherUrl').value.trim() || 'https://www.google.com/search?q=algebra+help';
+  
+  // Load the fake site into the overlay
+  document.getElementById('fakeContent').src = url;
+  
+  // Hide the input, show the trap
+  document.getElementById('inputBox').style.display = 'none';
+  document.getElementById('fakeScreen').style.display = 'block';
+  
+  // Optional: make it look extra real
+  alert("Teacher's watching this now. Go wild—just don't close this tab.");
+  
+  // Block dumb escapes
+  window.onbeforeunload = () => "You sure? Teacher's still watching...";
+  document.addEventListener('keydown', e => {
+    if (e.key === 'F5' || (e.ctrlKey && e.key === 'r')) e.preventDefault();
+  });
+}
+</script>
+</body>
+</html>
